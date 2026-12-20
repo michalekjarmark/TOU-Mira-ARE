@@ -18,6 +18,10 @@
 .PARAMETER Yes
     Publishes without asking for confirmation (for non-interactive runs, e.g. from Claude Code).
 
+.PARAMETER FreshInstall
+    For a release on a new base package or game version (e.g. 1.8.0 on Among Us v19.1): the notes say that existing
+    installations need the new package (INSTALACJA.txt, "PRZEJŚCIE"), not that they update automatically.
+
 .PARAMETER NoUpload
     Tags, pushes and creates the GitHub release as a draft without files (for a slow upload). Prints the commands
     that upload the files and publish the release later. Friends' updaters ignore drafts until then.
@@ -26,7 +30,8 @@ param(
     [string]$NotesFile = "",
     [switch]$DryRun,
     [switch]$Yes,
-    [switch]$NoUpload
+    [switch]$NoUpload,
+    [switch]$FreshInstall
 )
 
 $ErrorActionPreference = "Stop"
@@ -76,7 +81,15 @@ if (-not $NotesFile) {
         Fail "CHANGELOG.md has no section '## [$version] - <date>'. Rename [Unreleased] to it (and add a new empty [Unreleased])."
     }
     $NotesFile = Join-Path $env:TEMP "are-release-notes-$tag.md"
-    $notes = $match.Groups[1].Value.Trim() + "`n`n---`n`n**New installation:** download ``TOU-Mira-ARE-$tag-x64-Steam-Epic.zip`` and follow ``INSTALACJA.txt`` / the [README](https://github.com/$Repo#installation). Existing installations update automatically.`n`n**Nowa instalacja:** pobierz ``TOU-Mira-ARE-$tag-x64-Steam-Epic.zip`` i postępuj zgodnie z ``INSTALACJA.txt``. Kto ma już AmonRa Edition, dostanie tę wersję automatycznie."
+    if ($FreshInstall) {
+        $existingEn = "**Existing installations must be reinstalled from this package** (``INSTALACJA.txt``, section PRZEJŚCIE): the automatic update brings only the mod's own files."
+        $existingPl = "**Kto ma już AmonRa Edition, musi zainstalować ją od nowa z tej paczki** (``INSTALACJA.txt``, sekcja PRZEJŚCIE): automatyczna aktualizacja wymienia tylko pliki samego moda."
+    }
+    else {
+        $existingEn = "Existing installations update automatically."
+        $existingPl = "Kto ma już AmonRa Edition, dostanie tę wersję automatycznie."
+    }
+    $notes = $match.Groups[1].Value.Trim() + "`n`n---`n`n**New installation:** download ``TOU-Mira-ARE-$tag-x64-Steam-Epic.zip`` and follow ``INSTALACJA.txt`` / the [README](https://github.com/$Repo#installation). $existingEn`n`n**Nowa instalacja:** pobierz ``TOU-Mira-ARE-$tag-x64-Steam-Epic.zip`` i postępuj zgodnie z ``INSTALACJA.txt``. $existingPl"
     [System.IO.File]::WriteAllText($NotesFile, $notes, (New-Object System.Text.UTF8Encoding $false))
     Write-Host "Release notes taken from CHANGELOG.md" -ForegroundColor Cyan
 }
@@ -100,12 +113,20 @@ foreach ($f in $files) { Copy-Item $f $stage -Force }
 # --- Full install zip: official TOU Mira x64 package + our DLLs -----------
 # Pinned base package. When upstream publishes a new package (e.g. new BepInEx), update both values;
 # the hash is the "digest" GitHub shows for the asset (gh api repos/AU-Avengers/TOU-Mira/releases).
-$BaseZipUrl = "https://github.com/AU-Avengers/TOU-Mira/releases/download/1.7.9-beta1/TouMira.v1.7.9-beta1-x64-Steam-Epic-MsStore.zip"
-$BaseZipSha256 = "b2e2163f7d0f41fb3cdf50352119925c42c80bc55a804507cf9e923aeb150afd"
+# The cache name carries the version: upstream's asset name ("TouMira-x64-Release.zip") doesn't.
+$BaseZipUrl = "https://github.com/AU-Avengers/TOU-Mira/releases/download/1.8.0/TouMira-x64-Release.zip"
+$BaseZipSha256 = "81394646c92b4a9ceefdc31f077b3c33158cea6a2a21e9b6bade6ca907f5bc69"
+$BaseZipName = "TouMira-1.8.0-x64-Release.zip"
+# Files of the base package not to pass on: 1.8.0 was zipped from a developer's game folder, with their splash log
+# and their TOU settings (lobby options included), which would replace the defaults for a friend who hosts.
+$SkipFromBase = @(
+    "BepInEx/patchers/ThetaHalo.SplashScreen/splash.log",
+    "BepInEx/config/auavengers.tou.mira.cfg"
+)
 
 $cache = Join-Path $Root "TownOfUs\bin\are-release\cache"
 New-Item -ItemType Directory -Force $cache | Out-Null
-$baseZip = Join-Path $cache (Split-Path $BaseZipUrl -Leaf)
+$baseZip = Join-Path $cache $BaseZipName
 if (-not (Test-Path $baseZip)) {
     Write-Host "Downloading base package (~100 MB, once)..." -ForegroundColor Cyan
     curl.exe -L --fail -o $baseZip $BaseZipUrl
@@ -116,11 +137,25 @@ if ($hash -ne $BaseZipSha256.ToUpperInvariant()) { Remove-Item $baseZip; Fail "B
 
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $work = Join-Path $stage "_zip"
-[System.IO.Compression.ZipFile]::ExtractToDirectory($baseZip, $work)
-$inner = Get-ChildItem $work -Directory | Select-Object -First 1
 $folderName = "TOU-Mira-ARE-$tag-x64-Steam-Epic"
 $pkg = Join-Path $work $folderName
-Rename-Item $inner.FullName $folderName
+# Entry by entry, straight under our folder name: the base package's top folder can end with a space
+# ("TouMira-x64-Release /" in 1.8.0), and ExtractToDirectory on .NET Framework can't create that path.
+$baseArchive = [System.IO.Compression.ZipFile]::OpenRead($baseZip)
+try {
+    foreach ($entry in $baseArchive.Entries) {
+        $parts = $entry.FullName.Replace("\", "/").Split("/")
+        if ($parts.Count -lt 2) { Fail "Unexpected file at the top of the base package: $($entry.FullName)" }
+        $rel = $parts[1..($parts.Count - 1)] -join "/"
+        if (-not $rel -or $SkipFromBase -contains $rel) { continue }
+        $dest = [System.IO.Path]::GetFullPath((Join-Path $pkg $rel))
+        if (-not $dest.StartsWith($pkg + "\")) { Fail "Unsafe path in the base package: $($entry.FullName)" }
+        if ($rel.EndsWith("/")) { New-Item -ItemType Directory -Force $dest | Out-Null; continue }
+        New-Item -ItemType Directory -Force (Split-Path $dest) | Out-Null
+        [System.IO.Compression.ZipFileExtensions]::ExtractToFile($entry, $dest, $true)
+    }
+}
+finally { $baseArchive.Dispose() }
 foreach ($f in $files) { Copy-Item $f (Join-Path $pkg "BepInEx\plugins") -Force }
 # Doorstop as version.dll instead of winhttp.dll: with winhttp.dll BepInEx crashed on first start
 # (AccessViolation in WinHttpOpen while downloading unity-libs, confirmed on Windows 11 build 26300).

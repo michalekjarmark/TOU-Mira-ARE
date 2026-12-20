@@ -42,8 +42,8 @@ Changes of Town of Us: Mira itself are described [upstream](https://github.com/A
 ### Changed
 
 - Now based on Town of Us: Mira 1.8.0 (its fixes and the new Soul Collector included, see the upstream link above),
-  with MiraAPI 0.6.2. **Needs Among Us v19.1 (2026.12.x).** A game copy that stayed on the older version (v19.0)
-  needs a fresh installation from the new package.
+  with MiraAPI 0.6.2. **Needs Among Us v19.1 (2026.12.x) and a fresh installation from the new package** (see
+  `INSTALACJA.txt`): the automatic update replaces only the mod's own files.
 - Hunter: the Polish role description now says that killing a caught Crewmate in the same round makes the Hunter leave
   in shame.
 - Insider: their tasks no longer count as crew progress by default, so the crew wins by tasks only when the crew's own
@@ -106,8 +106,8 @@ Changes of Town of Us: Mira itself are described [upstream](https://github.com/A
 **Zmieniono**
 
 - Teraz na bazie Town of Us: Mira 1.8.0 (z jej poprawkami i nowym Soul Collectorem, patrz link do upstreamu wyżej)
-  i MiraAPI 0.6.2. **Wymaga Among Us v19.1 (2026.12.x).** Kopia gry, która została na starszej wersji (v19.0),
-  potrzebuje świeżej instalacji z nowej paczki.
+  i MiraAPI 0.6.2. **Wymaga Among Us v19.1 (2026.12.x) i świeżej instalacji z nowej paczki** (instrukcja
+  w `INSTALACJA.txt`): automatyczna aktualizacja wymienia tylko pliki samego moda.
 - Łowca: polski opis roli mówi teraz, że zabicie złapanego Załoganta w tej samej rundzie kończy się odejściem w hańbie.
 - Wtyczka: jej zadania domyślnie nie liczą się już do postępu załogi, więc załoga wygrywa na zadania dopiero, gdy zrobi
   wszystkie swoje (wcześniej gra mogła się skończyć, gdy wszyscy mieli 7/8). Opcja w lobby „Zadania liczą się do

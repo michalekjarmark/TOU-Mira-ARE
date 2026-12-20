@@ -20,6 +20,14 @@ AKTUALIZACJE
 Mod aktualizuje się sam. Gdy w menu gry pojawi się komunikat o aktualizacji, poczekaj aż się
 pobierze i uruchom grę ponownie.
 
+PRZEJŚCIE Z WERSJI 1.7.9-are.* NA 1.8.0-are.* (Among Us v19.1)
+Tu automatyczna aktualizacja nie wystarczy: zmieniły się też pliki BepInEx. Raz zrób tak:
+1. Zamknij grę. Jeśli chcesz zachować ustawienia moda, skopiuj gdzieś plik
+   BepInEx\config\auavengers.tou.mira.cfg z folderu gry.
+2. W folderze gry usuń folder BepInEx.
+3. Zainstaluj jak wyżej (INSTALACJA, od punktu 3). Zachowany plik ustawień wklej z powrotem
+   do BepInEx\config, zanim uruchomisz grę.
+
 PROBLEMY
 - Gra startuje bez moda (brak napisu z punktu 5): w folderze gry zmień nazwę pliku "version.dll"
   na "winhttp.dll" i spróbuj ponownie.

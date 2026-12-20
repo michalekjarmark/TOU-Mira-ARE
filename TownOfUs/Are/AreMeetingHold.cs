@@ -78,6 +78,7 @@ public static class AreMeetingHold
         _reporter = __0;
         _target = null;
         _heldAt = Time.realtimeSinceStartup;
+        Info($"ARE meeting hold: meeting screen of {__0.Data?.PlayerName} held");
         Coroutines.Start(CoRelease(delay, ++_holdId));
         return false;
     }
@@ -88,6 +89,14 @@ public static class AreMeetingHold
     {
         if (_releasing || !_held)
         {
+            // Diagnostic (owner's test on Among Us v19.1, 2026-12-20: "went out unheld"): this line right before the
+            // hold means the caller sends the start before OpenMeetingRoom; no line at all means the call didn't come
+            // through this patch (e.g. inlined in the game's code).
+            if (!_releasing && AmongUsClient.Instance && AmongUsClient.Instance.AmHost)
+            {
+                Info($"ARE meeting hold: meeting start by {__instance.Data?.PlayerName} with nothing held");
+            }
+
             return true;
         }
 

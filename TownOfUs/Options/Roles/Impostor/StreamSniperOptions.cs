@@ -27,7 +27,7 @@ public sealed class StreamSniperOptions : AbstractRoleOptionGroup<StreamSniperRo
     [ModdedNumberOption("TouOptionStreamSniperViewSize", 1.5f, 4f, 0.25f, MiraNumberSuffixes.None, "0.00")]
     public float ViewSize { get; set; } = 2.5f;
 
-    [ModdedEnumOption<StreamSniperTargetMode>("TouOptionStreamSniperTargetMode",
+    [ModdedEnumOption<StreamSniperTargetMode>("TouOptionStreamSniperTargetMode", "", null,
         ["TouOptionStreamSniperTargetModeEnumList", "TouOptionStreamSniperTargetModeEnumMarked"])]
     public StreamSniperTargetMode TargetMode { get; set; } = StreamSniperTargetMode.List;
 

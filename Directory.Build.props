@@ -13,7 +13,7 @@
 
         <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
 
-        <VersionPrefix>1.7.9</VersionPrefix>
+        <VersionPrefix>1.8.0</VersionPrefix>
         <!-- ARE: bump for every release given to friends (are.1, are.2, ...). Local test builds: -p:VersionSuffix=are-dev -->
         <VersionSuffix>are.9</VersionSuffix>
 

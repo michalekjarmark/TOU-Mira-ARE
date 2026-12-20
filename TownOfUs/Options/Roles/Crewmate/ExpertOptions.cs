@@ -26,7 +26,7 @@ public sealed class ExpertOptions : AbstractRoleOptionGroup<ExpertRole>
     [ModdedNumberOption("TouOptionExpertWrongChanceGrowth", 0f, 25f, 5f, MiraNumberSuffixes.Percent, "0")]
     public float WrongChanceGrowth { get; set; } = 0f;
 
-    [ModdedEnumOption<ExpertFakeRoleSource>("TouOptionExpertFakeRoleSource",
+    [ModdedEnumOption<ExpertFakeRoleSource>("TouOptionExpertFakeRoleSource", "", null,
         ["TouOptionExpertFakeEnumRolesInGame", "TouOptionExpertFakeEnumAnyRole", "TouOptionExpertFakeEnumOtherFaction"])]
     public ExpertFakeRoleSource FakeRoleSource { get; set; } = ExpertFakeRoleSource.RolesInGame;
 

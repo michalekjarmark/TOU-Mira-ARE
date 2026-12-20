@@ -260,6 +260,7 @@ public enum AbilityType
     AssassinMisguess,
 
     MedusaGazing,
+    DeathWin,
 
     // AmonRa Edition (always append at the end)
     VentriloquistEavesdrop,

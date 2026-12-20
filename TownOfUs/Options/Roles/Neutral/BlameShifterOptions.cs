@@ -31,7 +31,7 @@ public sealed class BlameShifterOptions : AbstractRoleOptionGroup<BlameShifterRo
     [ModdedToggleOption("TouOptionBlameShifterVictimNotified")]
     public bool VictimNotified { get; set; } = true;
 
-    [ModdedEnumOption<BlameShifterWinMode>("TouOptionBlameShifterWinMode",
+    [ModdedEnumOption<BlameShifterWinMode>("TouOptionBlameShifterWinMode", "", null,
         ["TouOptionBlameShifterWinModeEnumEjected", "TouOptionBlameShifterWinModeEnumVotes"])]
     public BlameShifterWinMode WinMode { get; set; } = BlameShifterWinMode.Ejected;
 

@@ -91,6 +91,10 @@ one, add a short entry: symptom, cause, what to do. Notes about a single feature
   Comparisons and arithmetic convert it, but passed as `object` it stays the option: `AddModifier<T>(params object[])`
   then finds no constructor (`Could not find a constructor for type ...`) and the modifier is never added. Use `.Value`
   (upstream's Barkeeper roleblock broke this way).
+- **Enum options with custom value names (MiraAPI 0.6.2+):** the old constructors without `allowedValues` are
+  `[Obsolete(error: true)]`, so `[ModdedEnumOption<T>("Title", ["A", "B"])]` and `new("Title", T.X, ["A", "B"])` no
+  longer compile. Write `[ModdedEnumOption<T>("Title", "", null, ["A", "B"])]` and
+  `new("Title", T.X, string.Empty, null, ["A", "B"])` (like upstream; `allowedValues` limits the values the option offers).
 - **Changing votes in `ProcessVotesEvent`** (host only): MiraAPI recomputes the ejection from the changed votes only
   when no handler set `ExiledPlayer`. The Tiebreaker (on a tie) and the hidden Knighted votes (Monarch option) set it
   at priority 0, the Swapper at 10. A handler that adds, removes or moves votes must run before them (negative

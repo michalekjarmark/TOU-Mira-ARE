@@ -16,7 +16,7 @@ public sealed class GamblerOptions : AbstractRoleOptionGroup<GamblerRole>
     [ModdedNumberOption("TouOptionGamblerPointsToWin", 1f, 6f, 1f, MiraNumberSuffixes.None, "0")]
     public float PointsToWin { get; set; } = 4f;
 
-    [ModdedEnumOption<GamblerBetWindow>("TouOptionGamblerBetWindow",
+    [ModdedEnumOption<GamblerBetWindow>("TouOptionGamblerBetWindow", "", null,
         ["TouOptionGamblerBetWindowEnumTimer", "TouOptionGamblerBetWindowEnumWholeMeeting"])]
     public GamblerBetWindow BetWindow { get; set; } = GamblerBetWindow.Timer;
 
@@ -39,7 +39,7 @@ public sealed class GamblerOptions : AbstractRoleOptionGroup<GamblerRole>
     [ModdedToggleOption("TouOptionGamblerCanButton")]
     public bool CanButton { get; set; } = true;
 
-    [ModdedEnumOption<GamblerWarning>("TouOptionGamblerWarnOthers",
+    [ModdedEnumOption<GamblerWarning>("TouOptionGamblerWarnOthers", "", null,
         ["TouOptionGamblerWarnEnumOff", "TouOptionGamblerWarnEnumAlert", "TouOptionGamblerWarnEnumReveal"])]
     public GamblerWarning WarnOthers { get; set; } = GamblerWarning.Alert;
 

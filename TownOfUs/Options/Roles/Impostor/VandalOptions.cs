@@ -18,12 +18,12 @@ public sealed class VandalOptions : AbstractRoleOptionGroup<VandalRole>
 
     /// <summary>Whose task one use breaks when several players finished it at that console.</summary>
     public ModdedEnumOption<VandalTargets> Targets { get; } =
-        new("TouOptionVandalTargets", VandalTargets.OneRandom,
+        new("TouOptionVandalTargets", VandalTargets.OneRandom, string.Empty, null,
             ["TouOptionVandalTargetsOneRandom", "TouOptionVandalTargetsEveryone"]);
 
     /// <summary>What the owner of the broken task is told.</summary>
     public ModdedEnumOption<VandalOwnerNotice> OwnerNotice { get; } =
-        new("TouOptionVandalOwnerNotice", VandalOwnerNotice.WithTaskName,
+        new("TouOptionVandalOwnerNotice", VandalOwnerNotice.WithTaskName, string.Empty, null,
             ["TouOptionVandalOwnerNoticeWithTaskName", "TouOptionVandalOwnerNoticeWithoutTaskName",
                 "TouOptionVandalOwnerNoticeNone"]);
 }

@@ -21,7 +21,7 @@ public sealed class VentriloquistOptions : AbstractRoleOptionGroup<Ventriloquist
 
     /// <summary>Whether the voice also lets the Ventriloquist redirect that player's vote in the meeting.</summary>
     public ModdedEnumOption<VentriloquistVoteSteal> VoteSteal { get; } =
-        new("TouOptionVentriloquistVoteSteal", VentriloquistVoteSteal.InsteadOfChat,
+        new("TouOptionVentriloquistVoteSteal", VentriloquistVoteSteal.InsteadOfChat, string.Empty, null,
             ["TouOptionVentriloquistVoteStealOff", "TouOptionVentriloquistVoteStealInsteadOfChat",
                 "TouOptionVentriloquistVoteStealWithChat"]);
 }

@@ -24,7 +24,7 @@ public sealed class ModeratorOptions : AbstractRoleOptionGroup<ModeratorRole>
     [ModdedNumberOption("TouOptionModeratorBansPerRound", 0f, 5f, 1f, MiraNumberSuffixes.None, "0", zeroInfinity: true)]
     public float BansPerRound { get; set; } = 1f;
 
-    [ModdedEnumOption<ModeratorBanLength>("TouOptionModeratorBanLength",
+    [ModdedEnumOption<ModeratorBanLength>("TouOptionModeratorBanLength", "", null,
         ["TouOptionModeratorBanLengthEnumUntilMeeting", "TouOptionModeratorBanLengthEnumTimed"])]
     public ModeratorBanLength BanLength { get; set; } = ModeratorBanLength.UntilMeeting;
 
